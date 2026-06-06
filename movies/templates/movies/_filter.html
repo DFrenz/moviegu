@@ -1,0 +1,139 @@
+<div class="p-3 rounded" style="background-color: rgba(0, 0, 0, 0.3); border: 1px solid rgba(207, 0, 45, 0.2);">
+
+    <div class="mb-3">
+        <button class="btn w-100 text-start d-flex justify-content-between align-items-center"
+                style="color: #cf002d; border: none; padding: 0;"
+                data-bs-toggle="collapse" data-bs-target="#filter-type">
+            <span style="border-left: 3px solid #cf002d; padding-left: 8px;">Тип</span>
+            <i class="fas fa-chevron-down" style="font-size: 12px;"></i>
+        </button>
+        <div class="collapse show" id="filter-type">
+            <div class="d-flex flex-column gap-1 mt-2">
+                <a href="?{% if search_query %}search={{ search_query }}&{% endif %}sort={{ sort_by }}{% if year_from %}&year_from={{ year_from }}{% endif %}{% if year_to %}&year_to={{ year_to }}{% endif %}{% if rating_from %}&rating_from={{ rating_from }}{% endif %}{% if rating_to %}&rating_to={{ rating_to }}{% endif %}{% for genre_id in selected_genres %}&genre={{ genre_id }}{% endfor %}"
+                   class="text-decoration-none p-1 rounded {% if not type_filter %}active-filter{% else %}filter-link{% endif %}"
+                   style="{% if not type_filter %}background-color: #cf002d; color: white;{% else %}color: rgba(255,255,255,0.6);{% endif %} font-size: 13px;">Все</a>
+                {% for type_code, type_name in type_choices %}
+                    <a href="?type={{ type_code }}{% if search_query %}&search={{ search_query }}{% endif %}&sort={{ sort_by }}{% if year_from %}&year_from={{ year_from }}{% endif %}{% if year_to %}&year_to={{ year_to }}{% endif %}{% if rating_from %}&rating_from={{ rating_from }}{% endif %}{% if rating_to %}&rating_to={{ rating_to }}{% endif %}{% for genre_id in selected_genres %}&genre={{ genre_id }}{% endfor %}"
+                       class="text-decoration-none p-1 rounded {% if type_filter == type_code %}active-filter{% else %}filter-link{% endif %}"
+                       style="{% if type_filter == type_code %}background-color: #cf002d; color: white;{% else %}color: rgba(255,255,255,0.6);{% endif %} font-size: 13px;">{{ type_name }}</a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <button class="btn w-100 text-start d-flex justify-content-between align-items-center"
+                style="color: #cf002d; border: none; padding: 0;"
+                data-bs-toggle="collapse" data-bs-target="#filter-genre">
+            <span style="border-left: 3px solid #cf002d; padding-left: 8px;">Жанр</span>
+            <i class="fas fa-chevron-down" style="font-size: 12px;"></i>
+        </button>
+        <div class="collapse" id="filter-genre">
+            <form method="GET" class="mt-2">
+                {% if type_filter %}<input type="hidden" name="type" value="{{ type_filter }}">{% endif %}
+                {% if search_query %}<input type="hidden" name="search" value="{{ search_query }}">{% endif %}
+                <input type="hidden" name="sort" value="{{ sort_by }}">
+                {% if year_from %}<input type="hidden" name="year_from" value="{{ year_from }}">{% endif %}
+                {% if year_to %}<input type="hidden" name="year_to" value="{{ year_to }}">{% endif %}
+                {% if rating_from %}<input type="hidden" name="rating_from" value="{{ rating_from }}">{% endif %}
+                {% if rating_to %}<input type="hidden" name="rating_to" value="{{ rating_to }}">{% endif %}
+                <div class="d-flex flex-column gap-1" style="max-height: 200px; overflow-y: auto;">
+                    {% for genre in all_genres %}
+                        <label class="d-flex align-items-center gap-1" style="cursor: pointer; font-size: 13px; color: rgba(255,255,255,0.7);">
+                            <input type="checkbox" name="genre" value="{{ genre.id }}"
+                                   {% if genre.id|stringformat:'s' in selected_genres %}checked{% endif %}
+                                   style="accent-color: #cf002d;">
+                            {{ genre.name }}
+                        </label>
+                    {% endfor %}
+                </div>
+                <button type="submit" class="btn btn-sm w-100 mt-2" style="background-color: #cf002d; color: white; font-size: 12px;">Применить</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <button class="btn w-100 text-start d-flex justify-content-between align-items-center"
+                style="color: #cf002d; border: none; padding: 0;"
+                data-bs-toggle="collapse" data-bs-target="#filter-sort">
+            <span style="border-left: 3px solid #cf002d; padding-left: 8px;">Сортировка</span>
+            <i class="fas fa-chevron-down" style="font-size: 12px;"></i>
+        </button>
+        <div class="collapse show" id="filter-sort">
+            <div class="d-flex flex-column gap-1 mt-2">
+                <a href="?sort=date{% if type_filter %}&type={{ type_filter }}{% endif %}{% if search_query %}&search={{ search_query }}{% endif %}{% if year_from %}&year_from={{ year_from }}{% endif %}{% if year_to %}&year_to={{ year_to }}{% endif %}{% if rating_from %}&rating_from={{ rating_from }}{% endif %}{% if rating_to %}&rating_to={{ rating_to }}{% endif %}{% for genre_id in selected_genres %}&genre={{ genre_id }}{% endfor %}"
+                   class="text-decoration-none p-1 rounded {% if sort_by == 'date' %}active-filter{% else %}filter-link{% endif %}"
+                   style="{% if sort_by == 'date' %}background-color: #cf002d; color: white;{% else %}color: rgba(255,255,255,0.6);{% endif %} font-size: 13px;"><i class="fas fa-clock me-1"></i>Новые</a>
+                <a href="?sort=name{% if type_filter %}&type={{ type_filter }}{% endif %}{% if search_query %}&search={{ search_query }}{% endif %}{% if year_from %}&year_from={{ year_from }}{% endif %}{% if year_to %}&year_to={{ year_to }}{% endif %}{% if rating_from %}&rating_from={{ rating_from }}{% endif %}{% if rating_to %}&rating_to={{ rating_to }}{% endif %}{% for genre_id in selected_genres %}&genre={{ genre_id }}{% endfor %}"
+                   class="text-decoration-none p-1 rounded {% if sort_by == 'name' %}active-filter{% else %}filter-link{% endif %}"
+                   style="{% if sort_by == 'name' %}background-color: #cf002d; color: white;{% else %}color: rgba(255,255,255,0.6);{% endif %} font-size: 13px;"><i class="fas fa-font me-1"></i>Имя</a>
+                <a href="?sort=year{% if type_filter %}&type={{ type_filter }}{% endif %}{% if search_query %}&search={{ search_query }}{% endif %}{% if year_from %}&year_from={{ year_from }}{% endif %}{% if year_to %}&year_to={{ year_to }}{% endif %}{% if rating_from %}&rating_from={{ rating_from }}{% endif %}{% if rating_to %}&rating_to={{ rating_to }}{% endif %}{% for genre_id in selected_genres %}&genre={{ genre_id }}{% endfor %}"
+                   class="text-decoration-none p-1 rounded {% if sort_by == 'year' %}active-filter{% else %}filter-link{% endif %}"
+                   style="{% if sort_by == 'year' %}background-color: #cf002d; color: white;{% else %}color: rgba(255,255,255,0.6);{% endif %} font-size: 13px;"><i class="fas fa-calendar me-1"></i>Год</a>
+                <a href="?sort=rating{% if type_filter %}&type={{ type_filter }}{% endif %}{% if search_query %}&search={{ search_query }}{% endif %}{% if year_from %}&year_from={{ year_from }}{% endif %}{% if year_to %}&year_to={{ year_to }}{% endif %}{% if rating_from %}&rating_from={{ rating_from }}{% endif %}{% if rating_to %}&rating_to={{ rating_to }}{% endif %}{% for genre_id in selected_genres %}&genre={{ genre_id }}{% endfor %}"
+                   class="text-decoration-none p-1 rounded {% if sort_by == 'rating' %}active-filter{% else %}filter-link{% endif %}"
+                   style="{% if sort_by == 'rating' %}background-color: #cf002d; color: white;{% else %}color: rgba(255,255,255,0.6);{% endif %} font-size: 13px;"><i class="fas fa-star me-1"></i>Рейтинг</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <button class="btn w-100 text-start d-flex justify-content-between align-items-center"
+                style="color: #cf002d; border: none; padding: 0;"
+                data-bs-toggle="collapse" data-bs-target="#filter-year">
+            <span style="border-left: 3px solid #cf002d; padding-left: 8px;">Год</span>
+            <i class="fas fa-chevron-down" style="font-size: 12px;"></i>
+        </button>
+        <div class="collapse" id="filter-year">
+            <form method="GET" class="mt-2">
+                {% if type_filter %}<input type="hidden" name="type" value="{{ type_filter }}">{% endif %}
+                {% if search_query %}<input type="hidden" name="search" value="{{ search_query }}">{% endif %}
+                <input type="hidden" name="sort" value="{{ sort_by }}">
+                {% for genre_id in selected_genres %}<input type="hidden" name="genre" value="{{ genre_id }}">{% endfor %}
+                {% if rating_from %}<input type="hidden" name="rating_from" value="{{ rating_from }}">{% endif %}
+                {% if rating_to %}<input type="hidden" name="rating_to" value="{{ rating_to }}">{% endif %}
+                <div class="d-flex gap-1 align-items-center">
+                    <input type="number" name="year_from" value="{{ year_from }}" placeholder="От" min="0" max="2099" step="1"
+                           oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,4); if(this.value > 2099) this.value = 2099;"
+                           class="form-control form-control-sm" style="background-color: #2a2a2a; border-color: #333; color: white; width: 60px;">
+                    <span style="color: rgba(255,255,255,0.4);">—</span>
+                    <input type="number" name="year_to" value="{{ year_to }}" placeholder="До" min="0" max="2099" step="1"
+                           oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,4); if(this.value > 2099) this.value = 2099;"
+                           class="form-control form-control-sm" style="background-color: #2a2a2a; border-color: #333; color: white; width: 60px;">
+                </div>
+                <button type="submit" class="btn btn-sm w-100 mt-1" style="background-color: #cf002d; color: white; font-size: 12px;">OK</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <button class="btn w-100 text-start d-flex justify-content-between align-items-center"
+                style="color: #cf002d; border: none; padding: 0;"
+                data-bs-toggle="collapse" data-bs-target="#filter-rating">
+            <span style="border-left: 3px solid #cf002d; padding-left: 8px;">Рейтинг</span>
+            <i class="fas fa-chevron-down" style="font-size: 12px;"></i>
+        </button>
+        <div class="collapse" id="filter-rating">
+            <form method="GET" class="mt-2">
+                {% if type_filter %}<input type="hidden" name="type" value="{{ type_filter }}">{% endif %}
+                {% if search_query %}<input type="hidden" name="search" value="{{ search_query }}">{% endif %}
+                <input type="hidden" name="sort" value="{{ sort_by }}">
+                {% for genre_id in selected_genres %}<input type="hidden" name="genre" value="{{ genre_id }}">{% endfor %}
+                {% if year_from %}<input type="hidden" name="year_from" value="{{ year_from }}">{% endif %}
+                {% if year_to %}<input type="hidden" name="year_to" value="{{ year_to }}">{% endif %}
+                <div class="d-flex gap-1 align-items-center">
+                    <input type="number" name="rating_from" value="{{ rating_from }}" placeholder="От" step="0.1" min="0" max="10"
+                           oninput="if(this.value > 10) this.value = 10; if(this.value < 0) this.value = 0;"
+                           class="form-control form-control-sm" style="background-color: #2a2a2a; border-color: #333; color: white; width: 55px;">
+                    <span style="color: rgba(255,255,255,0.4);">—</span>
+                    <input type="number" name="rating_to" value="{{ rating_to }}" placeholder="До" step="0.1" min="0" max="10"
+                           oninput="if(this.value > 10) this.value = 10; if(this.value < 0) this.value = 0;"
+                           class="form-control form-control-sm" style="background-color: #2a2a2a; border-color: #333; color: white; width: 55px;">
+                </div>
+                <button type="submit" class="btn btn-sm w-100 mt-1" style="background-color: #cf002d; color: white; font-size: 12px;">OK</button>
+            </form>
+        </div>
+    </div>
+
+    <a href="{% url 'movies:movie_list' %}" class="btn btn-sm w-100" style="border: 1px solid rgba(207,0,45,0.3); color: rgba(255,255,255,0.5); font-size: 12px;"><i class="fas fa-times me-1"></i>Сбросить</a>
+</div>

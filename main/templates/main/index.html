@@ -1,0 +1,137 @@
+{% extends 'main/layout.html' %}
+{% load static %}
+
+{% block title %}Главная - MovieGu{% endblock %}
+
+{% block content %}
+<div class="container">
+    {% if latest_titles %}
+        <a href="{% url 'movies:movie_list' %}?sort=date" class="section-title text-decoration-none d-inline-block">
+            Новые <i class="fas fa-arrow-right" style="font-size: 14px; opacity: 0.4; margin-left: 8px;"></i>
+        </a>
+        <div class="row g-4 row-custom-gap section-margin">
+            {% for title in latest_titles %}
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="{% url 'movies:movies_detail' title.id %}" class="media-card" title="{{ title.title }}{% if title.year %} ({{ title.year }}){% endif %}">
+                        {% if title.poster %}
+                            <img src="{{ title.poster.url }}" alt="{{ title.title }}">
+                        {% else %}
+                            <div class="media-card d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                <span class="text-white fw-bold text-center p-2">{{ title.title }}</span>
+                            </div>
+                        {% endif %}
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if popular_movies %}
+        <a href="{% url 'movies:movie_list' %}?type=movie&sort=rating" class="section-title text-decoration-none d-inline-block">
+            Популярные фильмы <i class="fas fa-arrow-right" style="font-size: 14px; opacity: 0.4; margin-left: 8px;"></i>
+        </a>
+        <div class="row g-4 row-custom-gap section-margin">
+            {% for movie in popular_movies %}
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="{% url 'movies:movies_detail' movie.id %}" class="media-card" title="{{ movie.title }}{% if movie.year %} ({{ movie.year }}){% endif %}">
+                        {% if movie.poster %}
+                            <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+                        {% else %}
+                            <div class="media-card d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                <span class="text-white fw-bold text-center p-2">{{ movie.title }}</span>
+                            </div>
+                        {% endif %}
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if popular_series %}
+        <a href="{% url 'movies:movie_list' %}?type=series&sort=rating" class="section-title text-decoration-none d-inline-block">
+            Популярные сериалы <i class="fas fa-arrow-right" style="font-size: 14px; opacity: 0.4; margin-left: 8px;"></i>
+        </a>
+        <div class="row g-4 row-custom-gap section-margin">
+            {% for series in popular_series %}
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="{% url 'movies:movies_detail' series.id %}" class="media-card" title="{{ series.title }}{% if series.year %} ({{ series.year }}){% endif %}">
+                        {% if series.poster %}
+                            <img src="{{ series.poster.url }}" alt="{{ series.title }}">
+                        {% else %}
+                            <div class="media-card d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                                <span class="text-white fw-bold text-center p-2">{{ series.title }}</span>
+                            </div>
+                        {% endif %}
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if popular_cartoons %}
+        <a href="{% url 'movies:movie_list' %}?type=cartoon&sort=rating" class="section-title text-decoration-none d-inline-block">
+            Популярные мультфильмы <i class="fas fa-arrow-right" style="font-size: 14px; opacity: 0.4; margin-left: 8px;"></i>
+        </a>
+        <div class="row g-4 row-custom-gap section-margin">
+            {% for cartoon in popular_cartoons %}
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="{% url 'movies:movies_detail' cartoon.id %}" class="media-card" title="{{ cartoon.title }}{% if cartoon.year %} ({{ cartoon.year }}){% endif %}">
+                        {% if cartoon.poster %}
+                            <img src="{{ cartoon.poster.url }}" alt="{{ cartoon.title }}">
+                        {% else %}
+                            <div class="media-card d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                <span class="text-white fw-bold text-center p-2">{{ cartoon.title }}</span>
+                            </div>
+                        {% endif %}
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if popular_anime %}
+        <a href="{% url 'movies:movie_list' %}?type=anime&sort=rating" class="section-title text-decoration-none d-inline-block">
+            Популярные аниме <i class="fas fa-arrow-right" style="font-size: 14px; opacity: 0.4; margin-left: 8px;"></i>
+        </a>
+        <div class="row g-4 row-custom-gap section-margin">
+            {% for anime in popular_anime %}
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="{% url 'movies:movies_detail' anime.id %}" class="media-card" title="{{ anime.title }}{% if anime.year %} ({{ anime.year }}){% endif %}">
+                        {% if anime.poster %}
+                            <img src="{{ anime.poster.url }}" alt="{{ anime.title }}">
+                        {% else %}
+                            <div class="media-card d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+                                <span class="text-white fw-bold text-center p-2">{{ anime.title }}</span>
+                            </div>
+                        {% endif %}
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if latest_news %}
+        <a href="{% url 'main:news_list' %}" class="section-title text-decoration-none d-inline-block">
+            Новости <i class="fas fa-arrow-right" style="font-size: 14px; opacity: 0.4; margin-left: 8px;"></i>
+        </a>
+        <div class="row g-4 row-custom-gap last-section">
+            {% for item in latest_news %}
+                <div class="col-12 col-md-6 col-lg-3">
+                    <a href="{% url 'main:news_detail' item.slug %}" class="news-card" title="{{ item.title }}">
+                        <div class="news-img-wrapper">
+                            {% if item.image %}
+                                <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                            {% else %}
+                                <div style="height: 100%; background: linear-gradient(45deg, #cf002d, #ff3355);"></div>
+                            {% endif %}
+                        </div>
+                        <div class="news-overlay">
+                            <p>{{ item.title }}</p>
+                        </div>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

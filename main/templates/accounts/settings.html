@@ -1,0 +1,142 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Настройки - {{ user.username }} - MovieGu{% endblock %}
+
+{% block content %}
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <h1 style="color: #cf002d; border-left: 5px solid #cf002d; padding-left: 16px; margin-bottom: 30px;">
+                    Настройки профиля
+                </h1>
+                <div class="p-4 rounded mb-4"
+                     style="background-color: rgba(0, 0, 0, 0.3); border: 1px solid rgba(207, 0, 45, 0.2);">
+                    <h5 style="color: white; margin-bottom: 20px;">
+                        <i class="fas fa-camera me-2" style="color: #cf002d;"></i>Аватарка
+                    </h5>
+
+                    <div class="text-center mb-3">
+                        {% if user.profile.avatar %}
+                            <img src="{{ user.profile.avatar.url }}"
+                                 class="rounded-circle"
+                                 style="width: 120px; height: 120px; object-fit: cover; border: 3px solid #cf002d;">
+                        {% else %}
+                            <div class="rounded-circle d-flex align-items-center justify-content-center mx-auto"
+                                 style="width: 120px; height: 120px; background-color: #cf002d; font-size: 48px; color: white;">
+                                {{ user.username|first|upper }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <input type="file" name="avatar" accept="image/*"
+                               class="form-control mb-2"
+                               style="background-color: #2a2a2a; border-color: #333; color: white;">
+                        <button type="submit" class="btn w-100" style="background-color: #cf002d; color: white;">
+                            <i class="fas fa-upload me-1"></i>Загрузить аватарку
+                        </button>
+                    </form>
+                </div>
+                <div class="p-4 rounded mb-4"
+                     style="background-color: rgba(0, 0, 0, 0.3); border: 1px solid rgba(207, 0, 45, 0.2);">
+                    <h5 style="color: white; margin-bottom: 20px;">
+                        <i class="fas fa-user-edit me-2" style="color: #cf002d;"></i>Личные данные
+                    </h5>
+
+                    <form method="POST">
+                        {% csrf_token %}
+                        <input type="hidden" name="update_profile" value="1">
+
+                        <div class="mb-3">
+                            <label class="form-label" style="color: rgba(255, 255, 255, 0.7);">Имя пользователя</label>
+                            <input type="text"
+                                   name="username"
+                                   class="form-control"
+                                   value="{{ user_form.username.value|default:user.username }}"
+                                   style="background-color: #2a2a2a; border-color: #333; color: white;">
+                            {% if user_form.username.errors %}
+                                <div class="text-danger mt-1 small">{{ user_form.username.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" style="color: rgba(255, 255, 255, 0.7);">Email</label>
+                            <input type="email"
+                                   name="email"
+                                   class="form-control"
+                                   value="{{ user_form.email.value|default:user.email }}"
+                                   style="background-color: #2a2a2a; border-color: #333; color: white;">
+                            {% if user_form.email.errors %}
+                                <div class="text-danger mt-1 small">{{ user_form.email.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <button type="submit" class="btn w-100" style="background-color: #cf002d; color: white;">
+                            <i class="fas fa-save me-1"></i>Сохранить изменения
+                        </button>
+                    </form>
+                </div>
+
+                <div class="p-4 rounded mb-4"
+                     style="background-color: rgba(0, 0, 0, 0.3); border: 1px solid rgba(207, 0, 45, 0.2);">
+                    <h5 style="color: white; margin-bottom: 20px;">
+                        <i class="fas fa-lock me-2" style="color: #cf002d;"></i>Смена пароля
+                    </h5>
+
+                    <form method="POST">
+                        {% csrf_token %}
+                        <input type="hidden" name="change_password" value="1">
+
+                        <div class="mb-3">
+                            <label class="form-label" style="color: rgba(255, 255, 255, 0.7);">Текущий пароль</label>
+                            <input type="password"
+                                   name="old_password"
+                                   class="form-control"
+                                   placeholder="Введите текущий пароль"
+                                   style="background-color: #2a2a2a; border-color: #333; color: white;">
+                            {% if password_form.old_password.errors %}
+                                <div class="text-danger mt-1 small">{{ password_form.old_password.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" style="color: rgba(255, 255, 255, 0.7);">Новый пароль</label>
+                            <input type="password"
+                                   name="new_password1"
+                                   class="form-control"
+                                   placeholder="Придумайте новый пароль"
+                                   style="background-color: #2a2a2a; border-color: #333; color: white;">
+                            {% if password_form.new_password1.errors %}
+                                <div class="text-danger mt-1 small">{{ password_form.new_password1.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" style="color: rgba(255, 255, 255, 0.7);">Подтверждение
+                                пароля</label>
+                            <input type="password"
+                                   name="new_password2"
+                                   class="form-control"
+                                   placeholder="Повторите новый пароль"
+                                   style="background-color: #2a2a2a; border-color: #333; color: white;">
+                            {% if password_form.new_password2.errors %}
+                                <div class="text-danger mt-1 small">{{ password_form.new_password2.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <button type="submit" class="btn w-100"
+                                style="background-color: transparent; border: 1px solid #cf002d; color: #cf002d;">
+                            <i class="fas fa-key me-1"></i>Сменить пароль
+                        </button>
+                    </form>
+                </div>
+
+                <a href="{% url 'main:my_profile' %}" class="btn w-100"
+                   style="border: 1px solid rgba(255, 255, 255, 0.3); color: rgba(255, 255, 255, 0.7);">
+                    <i class="fas fa-arrow-left me-1"></i>Вернуться в профиль
+                </a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

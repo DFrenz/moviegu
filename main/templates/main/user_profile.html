@@ -1,0 +1,158 @@
+{% extends 'main/layout.html' %}
+{% load static %}
+
+{% block title %}{{ profile_user.username }} — Профиль — MovieGu{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="p-4 rounded" style="background-color: rgba(0, 0, 0, 0.3); border: 1px solid rgba(207, 0, 45, 0.2);">
+                <div class="row align-items-center">
+                    <div class="col-auto">
+                        {% if profile_user.profile.avatar %}
+                            <img src="{{ profile_user.profile.avatar.url }}" class="rounded-circle" style="width: 100px; height: 100px; object-fit: cover; border: 3px solid #cf002d;">
+                        {% else %}
+                            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 100px; height: 100px; background-color: #cf002d; font-size: 40px; color: white;">
+                                {{ profile_user.username|first|upper }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="col">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h1 style="color: white; margin-bottom: 5px;">{{ profile_user.username }}</h1>
+                                <p style="color: rgba(255, 255, 255, 0.5); margin-bottom: 10px;">
+                                    <i class="fas fa-calendar-alt me-2"></i>На сайте с {{ profile_user.date_joined|date:"d.m.Y" }}
+                                </p>
+                                <div class="d-flex gap-3">
+                                    <span style="color: rgba(255, 255, 255, 0.6);"><i class="fas fa-film me-1" style="color: #cf002d;"></i>{{ stats.total }} в списках</span>
+                                    <span style="color: rgba(255, 255, 255, 0.6);"><i class="fas fa-star me-1" style="color: #cf002d;"></i>{{ stats.reviews_count }} отзывов</span>
+                                </div>
+                            </div>
+                            {% if is_own_profile %}
+                                <a href="{% url 'accounts:settings' %}" class="btn btn-sm d-flex align-items-center gap-1" style="background-color: transparent; border: 1px solid rgba(207, 0, 45, 0.5); color: #cf002d; transition: all 0.2s;" onmouseover="this.style.backgroundColor='#cf002d'; this.style.color='white';" onmouseout="this.style.backgroundColor='transparent'; this.style.color='#cf002d';">
+                                    <i class="fas fa-gear"></i> Настройки
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="p-3 rounded" style="background-color: rgba(0, 0, 0, 0.3); border: 1px solid rgba(207, 0, 45, 0.2);">
+                <h5 style="color: #cf002d; border-left: 3px solid #cf002d; padding-left: 10px; margin-bottom: 15px;">Списки</h5>
+                <div class="d-flex flex-column gap-2">
+                    {% for status_code, status_data in lists.items %}
+                        <a href="?status={{ status_code }}" class="text-decoration-none p-2 rounded d-flex justify-content-between align-items-center" style="{% if status_data.is_active %}background-color: #cf002d; color: white;{% else %}background-color: transparent; color: rgba(255, 255, 255, 0.7); border: 1px solid rgba(207, 0, 45, 0.3);{% endif %} transition: all 0.2s;">
+                            <span>{{ status_data.display }}</span>
+                            <span class="badge" style="{% if status_data.is_active %}background-color: rgba(0, 0, 0, 0.3); color: white;{% else %}background-color: rgba(207, 0, 45, 0.3); color: white;{% endif %}">{{ status_data.count }}</span>
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            {% if lists %}
+                {% for status_code, status_data in lists.items %}
+                    {% if status_data.is_active %}
+                        <div class="p-3 rounded" style="background-color: rgba(0, 0, 0, 0.3); border: 1px solid rgba(207, 0, 45, 0.2);">
+                            <h5 style="color: #cf002d; border-left: 3px solid #cf002d; padding-left: 10px; margin-bottom: 20px;">{{ status_data.display }} <small style="color: rgba(255, 255, 255, 0.5);">({{ status_data.count }})</small></h5>
+
+                            {% if status_data.titles %}
+                                <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
+                                    <table class="table table-dark table-hover" style="--bs-table-bg: transparent; min-width: 700px;">
+                                        <thead>
+                                            <tr style="border-bottom: 2px solid #cf002d;">
+                                                <th style="color: #cf002d;">№</th>
+                                                <th><a href="?status={{ active_status }}&sort=name" class="text-decoration-none sort-link {% if sort_by == 'name' %}active{% endif %}">Название</a></th>
+                                                <th><a href="?status={{ active_status }}&sort=original_name" class="text-decoration-none sort-link {% if sort_by == 'original_name' %}active{% endif %}">Оригинальное название</a></th>
+                                                <th><a href="?status={{ active_status }}&sort=my_rating" class="text-decoration-none sort-link {% if sort_by == 'my_rating' %}active{% endif %}">Моя оценка</a></th>
+                                                <th><a href="?status={{ active_status }}&sort=rating" class="text-decoration-none sort-link {% if sort_by == 'rating' %}active{% endif %}">Рейтинг</a></th>
+                                                <th><a href="?status={{ active_status }}&sort=year" class="text-decoration-none sort-link {% if sort_by == 'year' %}active{% endif %}">Год</a></th>
+                                                <th><a href="?status={{ active_status }}&sort=type" class="text-decoration-none sort-link {% if sort_by == 'type' %}active{% endif %}">Тип</a></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for entry in status_data.titles %}
+                                                <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                                                    <td style="color: rgba(255, 255, 255, 0.5);">{{ forloop.counter }}</td>
+                                                    <td>
+                                                        <a href="{% url 'movies:movies_detail' entry.item.title_id %}" class="text-decoration-none" style="color: white; transition: color 0.2s;" onmouseover="this.style.color='#cf002d';" onmouseout="this.style.color='white';">{{ entry.item.title.title }}</a>
+                                                    </td>
+                                                    <td style="color: rgba(255, 255, 255, 0.6);">{% if entry.item.title.original_title %}{{ entry.item.title.original_title }}{% else %}—{% endif %}</td>
+                                                    <td>
+                                                        {% if entry.my_rating %}
+                                                            <span style="color: #cf002d; font-weight: bold;">★ {{ entry.my_rating }}</span>
+                                                        {% else %}
+                                                            <span style="color: rgba(255, 255, 255, 0.15);">☆</span>
+                                                        {% endif %}
+                                                    </td>
+                                                    <td>
+                                                        {% if entry.rating %}
+                                                            <span class="profile-rating" data-rating="{{ entry.rating|stringformat:'.1f' }}">★ {{ entry.rating|stringformat:'.1f' }}</span>
+                                                        {% else %}
+                                                            <span style="color: rgba(255, 255, 255, 0.2);">☆ —</span>
+                                                        {% endif %}
+                                                    </td>
+                                                    <td style="color: rgba(255, 255, 255, 0.7);">{% if entry.item.title.year %}{{ entry.item.title.year }}{% else %}—{% endif %}</td>
+                                                    <td><span class="badge" style="background-color: rgba(207, 0, 45, 0.5);">{{ entry.item.title.get_type_display }}</span></td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            {% else %}
+                                <div class="text-center py-4" style="color: rgba(255, 255, 255, 0.4);">
+                                    <i class="fas fa-film fs-3 mb-2" style="color: rgba(207, 0, 45, 0.3);"></i>
+                                    <p>Здесь пока пусто</p>
+                                    {% if is_own_profile %}<a href="{% url 'movies:movie_list' %}" class="btn btn-sm mt-2" style="background-color: transparent; border: 1px solid rgba(207, 0, 45, 0.5); color: #cf002d;">Перейти в каталог</a>{% endif %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .d-flex.flex-column a:hover { background-color: #cf002d !important; color: white !important; }
+    .table-hover tbody tr:hover { background-color: rgba(207, 0, 45, 0.1) !important; }
+    .btn:hover { transition: all 0.2s ease; }
+    .sort-link { color: rgba(255, 255, 255, 0.5); transition: color 0.2s; }
+    .sort-link:hover { color: #cf002d; }
+    .sort-link.active { color: #cf002d; border-bottom: 2px solid #cf002d; padding-bottom: 2px; }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    var ratings = document.querySelectorAll('.profile-rating');
+    ratings.forEach(function (el) {
+        var rating = parseFloat(el.getAttribute('data-rating')) || 0;
+        var color, shadow;
+        if (rating >= 9) { color = '#ff1a1a'; shadow = '0 0 10px rgba(255,26,26,0.8), 0 0 20px rgba(255,26,26,0.5)'; }
+        else if (rating >= 8) { color = '#ff3333'; shadow = '0 0 8px rgba(255,51,51,0.6), 0 0 15px rgba(255,51,51,0.4)'; }
+        else if (rating >= 7) { color = '#e64545'; shadow = '0 0 6px rgba(230,69,69,0.5), 0 0 12px rgba(230,69,69,0.3)'; }
+        else if (rating >= 6) { color = '#cc3333'; shadow = '0 0 5px rgba(204,51,51,0.4)'; }
+        else if (rating >= 5) { color = '#b32424'; shadow = '0 0 4px rgba(179,36,36,0.3)'; }
+        else if (rating >= 4) { color = '#991a1a'; shadow = '0 0 3px rgba(153,26,26,0.2)'; }
+        else if (rating >= 3) { color = '#801515'; shadow = '0 0 2px rgba(128,21,21,0.15)'; }
+        else if (rating >= 2) { color = '#661010'; shadow = 'none'; }
+        else { color = '#4d0a0a'; shadow = 'none'; }
+        el.style.color = color;
+        el.style.textShadow = shadow;
+    });
+})();
+</script>
+{% endblock %}

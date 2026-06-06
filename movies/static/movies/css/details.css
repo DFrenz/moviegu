@@ -1,0 +1,83 @@
+.rating-glow {
+    padding: 10px 15px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+}
+
+.rating-number {
+    font-size: 56px !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+    transition: all 0.3s ease !important;
+}
+
+.rating-number.muted {
+    color: rgba(255, 255, 255, 0.2) !important;
+    text-shadow: none !important;
+}
+
+.rating-stars {
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin: 5px 0;
+}
+
+.star-glow {
+    color: rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.star-glow.active {
+    color: #cf002d;
+    text-shadow: 0 0 6px rgba(207, 0, 45, 0.5);
+}
+
+.rating-count {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 12px;
+}
+
+.rating-glow.no-rating {
+    opacity: 0.5;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.rating-glow:hover .rating-number {
+    animation: pulse 1.5s infinite;
+}
+
+/* Остальные стили */
+.rating-slider-compact {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+}
+
+.rating-slider-compact::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #cf002d;
+    border-radius: 50%;
+    cursor: pointer;
+    margin-top: -6px;
+    border: 2px solid white;
+    box-shadow: 0 0 8px rgba(207, 0, 45, 0.4);
+}
+
+.badge:hover {
+    opacity: 0.8;
+}

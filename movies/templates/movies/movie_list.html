@@ -1,0 +1,117 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}{% if search_query %}Поиск: {{ search_query }}{% else %}Каталог фильмов{% endif %} - MovieGu{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col-12 d-flex justify-content-between align-items-center">
+            <h1 style="color: #cf002d; border-left: 5px solid #cf002d; padding-left: 16px;">
+                {% if search_query %}Поиск: "{{ search_query }}"{% else %}Каталог фильмов{% endif %}
+                {% if user.is_staff %}
+                    <a href="{% url 'movies:add_title' %}" class="btn btn-sm ms-3" style="background-color: #cf002d; color: white;"><i class="fas fa-plus me-1"></i>Добавить</a>
+                {% endif %}
+            </h1>
+
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-10">
+            {% if movies %}
+                <div class="row g-4">
+                    {% for movie in movies %}
+                        <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                            <a href="{% url 'movies:movies_detail' movie.id %}" class="media-card" title="{{ movie.title }}{% if movie.year %} ({{ movie.year }}){% endif %}">
+                                {% if movie.poster %}
+                                    <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+                                {% else %}
+                                    <div class="media-card d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                        <span class="text-white fw-bold text-center p-2">{{ movie.title }}</span>
+                                    </div>
+                                {% endif %}
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                {% if is_paginated %}
+                    <nav class="mt-4">
+                        <ul class="pagination justify-content-center">
+                            {% if page_obj.has_previous %}
+                                <li class="page-item">
+                                    <a class="page-link bg-dark text-light border-secondary" href="?page={{ page_obj.previous_page_number }}{% if type_filter %}&type={{ type_filter }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}{% if search_query %}&search={{ search_query }}{% endif %}{% if year_from %}&year_from={{ year_from }}{% endif %}{% if year_to %}&year_to={{ year_to }}{% endif %}{% if rating_from %}&rating_from={{ rating_from }}{% endif %}{% if rating_to %}&rating_to={{ rating_to }}{% endif %}{% for genre_id in selected_genres %}&genre={{ genre_id }}{% endfor %}"><i class="fas fa-chevron-left"></i></a>
+                                </li>
+                            {% endif %}
+                            {% for num in page_obj.paginator.page_range %}
+                                {% if num >= page_obj.number|add:'-2' and num <= page_obj.number|add:'2' %}
+                                    {% if page_obj.number == num %}
+                                        <li class="page-item active"><span class="page-link bg-danger border-danger">{{ num }}</span></li>
+                                    {% else %}
+                                        <li class="page-item">
+                                            <a class="page-link bg-dark text-light border-secondary" href="?page={{ num }}{% if type_filter %}&type={{ type_filter }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}{% if search_query %}&search={{ search_query }}{% endif %}{% if year_from %}&year_from={{ year_from }}{% endif %}{% if year_to %}&year_to={{ year_to }}{% endif %}{% if rating_from %}&rating_from={{ rating_from }}{% endif %}{% if rating_to %}&rating_to={{ rating_to }}{% endif %}{% for genre_id in selected_genres %}&genre={{ genre_id }}{% endfor %}">{{ num }}</a>
+                                        </li>
+                                    {% endif %}
+                                {% endif %}
+                            {% endfor %}
+                            {% if page_obj.has_next %}
+                                <li class="page-item">
+                                    <a class="page-link bg-dark text-light border-secondary" href="?page={{ page_obj.next_page_number }}{% if type_filter %}&type={{ type_filter }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}{% if search_query %}&search={{ search_query }}{% endif %}{% if year_from %}&year_from={{ year_from }}{% endif %}{% if year_to %}&year_to={{ year_to }}{% endif %}{% if rating_from %}&rating_from={{ rating_from }}{% endif %}{% if rating_to %}&rating_to={{ rating_to }}{% endif %}{% for genre_id in selected_genres %}&genre={{ genre_id }}{% endfor %}"><i class="fas fa-chevron-right"></i></a>
+                                </li>
+                            {% endif %}
+                        </ul>
+                    </nav>
+                {% endif %}
+            {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-search fa-3x mb-3" style="color: rgba(207,0,45,0.3);"></i>
+                    <h4>Ничего не найдено</h4>
+                    <p style="color: rgba(255,255,255,0.5);">{% if search_query %}По запросу "{{ search_query }}" ничего не найдено{% else %}Каталог пуст{% endif %}</p>
+                    <a href="{% url 'movies:movie_list' %}" class="btn mt-2" style="border: 1px solid rgba(207,0,45,0.5); color: #cf002d;">Сбросить фильтры</a>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="col-lg-2 d-none d-lg-block">
+            <div class="position-sticky" style="top: 20px;">
+                {% include 'movies/_filter.html' %}
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="offcanvas offcanvas-end d-lg-none" tabindex="-1" id="filterOffcanvas" style="background-color: #151515; border-left: 2px solid #cf002d;">
+    <div class="offcanvas-header" style="border-bottom: 1px solid rgba(207,0,45,0.3);">
+        <h5 style="color: #cf002d;">Фильтры</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        {% include 'movies/_filter.html' %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .filter-link:hover { background-color: rgba(207, 0, 45, 0.3) !important; color: white !important; transition: all 0.2s; }
+    .active-filter { transition: all 0.2s; }
+    .offcanvas { width: 300px !important; }
+</style>
+    {% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var filterOffcanvas = document.getElementById('filterOffcanvas');
+    var filterBtn = document.querySelector('.btn-filter-float');
+    if (filterOffcanvas && filterBtn) {
+        filterOffcanvas.addEventListener('show.bs.offcanvas', function() {
+            filterBtn.style.display = 'none';
+        });
+        filterOffcanvas.addEventListener('hidden.bs.offcanvas', function() {
+            filterBtn.style.display = 'flex';
+        });
+    }
+});
+</script>
+{% endblock %}
+{% endblock %}

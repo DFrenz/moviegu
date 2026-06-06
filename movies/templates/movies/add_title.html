@@ -1,0 +1,92 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Добавить тайтл - MovieGu{% endblock %}
+
+{% block content %}
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h1 style="color: #cf002d; border-left: 5px solid #cf002d; padding-left: 16px; margin-bottom: 30px;">
+                    Добавить тайтл</h1>
+
+                <div class="p-4 rounded"
+                     style="background-color: rgba(0, 0, 0, 0.3); border: 1px solid rgba(207, 0, 45, 0.2);">
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <div class="row mb-3">
+                            <div class="col-md-8">
+                                <label class="form-label" style="color: rgba(255, 255, 255, 0.7);">Название</label>
+                                <input type="text" name="title" class="form-control" required
+                                       style="background-color: #2a2a2a; border-color: #333; color: white;">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label" style="color: rgba(255, 255, 255, 0.7);">Тип</label>
+                                <select name="type" class="form-select"
+                                        style="background-color: #2a2a2a; border-color: #333; color: white;">
+                                    <option value="movie">Фильм</option>
+                                    <option value="series">Сериал</option>
+                                    <option value="anime">Аниме</option>
+                                    <option value="cartoon">Мультфильм</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" style="color: rgba(255, 255, 255, 0.7);">Оригинальное
+                                название</label>
+                            <input type="text" name="original_title" class="form-control"
+                                   style="background-color: #2a2a2a; border-color: #333; color: white;">
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label class="form-label" style="color: rgba(255, 255, 255, 0.7);">Год</label>
+                                <input type="number" name="year" class="form-control" min="1888" max="2099"
+                                       style="background-color: #2a2a2a; border-color: #333; color: white;">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label" style="color: rgba(255, 255, 255, 0.7);">Длительность
+                                    (мин)</label>
+                                <input type="number" name="duration" class="form-control"
+                                       style="background-color: #2a2a2a; border-color: #333; color: white;">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label" style="color: rgba(255, 255, 255, 0.7);">Страна</label>
+                                <input type="text" name="country" class="form-control"
+                                       style="background-color: #2a2a2a; border-color: #333; color: white;">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" style="color: rgba(255, 255, 255, 0.7);">Описание</label>
+                            <textarea name="description" class="form-control" rows="4"
+                                      style="background-color: #2a2a2a; border-color: #333; color: white; resize: none;"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" style="color: rgba(255, 255, 255, 0.7);">Жанры</label>
+                            <select name="genres" class="form-select" multiple
+                                    style="background-color: #2a2a2a; border-color: #333; color: white; min-height: 120px;">
+                                {% for genre in all_genres %}
+                                    <option value="{{ genre.id }}">{{ genre.name }}</option>
+                                {% endfor %}
+                            </select>
+                            <small style="color: rgba(255,255,255,0.4);">Ctrl+клик для выбора нескольких</small>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label" style="color: rgba(255, 255, 255, 0.7);">Постер</label>
+                            <input type="file" name="poster" class="form-control" accept="image/*"
+                                   style="background-color: #2a2a2a; border-color: #333; color: white;">
+                        </div>
+
+                        <button type="submit" class="btn w-100" style="background-color: #cf002d; color: white;">
+                            <i class="fas fa-plus me-1"></i>Добавить
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

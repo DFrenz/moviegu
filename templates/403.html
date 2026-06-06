@@ -1,0 +1,20 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Доступ запрещён - MovieGu{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 text-center">
+            <div style="font-size: 120px; font-weight: 900; color: #cf002d; line-height: 1; opacity: 0.3;">403</div>
+            <h2 style="color: white; margin-bottom: 15px;">Доступ запрещён</h2>
+            <p style="color: rgba(255,255,255,0.5); margin-bottom: 30px;">
+                У вас нет прав для просмотра этой страницы.
+            </p>
+            <a href="{% url 'main:home' %}" class="btn px-4" style="background-color: #cf002d; color: white; padding: 10px 25px;">
+                <i class="fas fa-home me-2"></i>На главную
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

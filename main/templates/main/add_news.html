@@ -1,0 +1,38 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Добавить новость - MovieGu{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <h1 style="color: #cf002d; border-left: 5px solid #cf002d; padding-left: 16px; margin-bottom: 30px;">Добавить новость</h1>
+            
+            <div class="p-4 rounded" style="background-color: rgba(0, 0, 0, 0.3); border: 1px solid rgba(207, 0, 45, 0.2);">
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label" style="color: rgba(255, 255, 255, 0.7);">Заголовок</label>
+                        <input type="text" name="title" class="form-control" required style="background-color: #2a2a2a; border-color: #333; color: white;">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label" style="color: rgba(255, 255, 255, 0.7);">Текст новости</label>
+                        <textarea name="content" class="form-control" rows="10" required style="background-color: #2a2a2a; border-color: #333; color: white; resize: none;"></textarea>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label" style="color: rgba(255, 255, 255, 0.7);">Изображение</label>
+                        <input type="file" name="image" class="form-control" accept="image/*" style="background-color: #2a2a2a; border-color: #333; color: white;">
+                    </div>
+                    
+                    <button type="submit" class="btn w-100" style="background-color: #cf002d; color: white;">
+                        <i class="fas fa-paper-plane me-1"></i>Опубликовать
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

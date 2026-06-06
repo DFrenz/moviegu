@@ -1,0 +1,741 @@
+[
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$7cEvMeW3H9xo5fk7UjWGn2$DQAEoYZ6jM/kYzd/MZmW2ufsP66yVgJj8UTiDhRX7YM=",
+    "last_login": "2026-05-16T12:11:24.592Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-05-05T05:54:30.929Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$tYI9SdXw29h6lCRgOB03s5$tpHuLHqljTtq5TrSMAG6sh7/b5+WWup+D06dWnwbie4=",
+    "last_login": "2026-05-15T02:51:09.886Z",
+    "is_superuser": false,
+    "username": "Даниил Гантимуров",
+    "first_name": "",
+    "last_name": "",
+    "email": "daniil.gant@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-05-12T22:42:28.207Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$xtVLlNS681e3FqQAtf6pxf$x/qnYOOaymWitaXL05OAtG69FWaB0VMF2VMXWEr618Q=",
+    "last_login": "2026-05-15T02:50:43.926Z",
+    "is_superuser": false,
+    "username": "Дмитрий Денисович",
+    "first_name": "",
+    "last_name": "",
+    "email": "sdfghj@mail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-05-14T21:17:34.881Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$8sHQcV5uxe50eqEYwdHOXK$FlmU8sY+kLiR70GD/h1aLI4Q69wv0w2djpfW9JSXPNA=",
+    "last_login": "2026-05-16T12:22:42.019Z",
+    "is_superuser": false,
+    "username": "egorik",
+    "first_name": "",
+    "last_name": "",
+    "email": "123132@gaga.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-05-16T12:22:40.736Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "2m00vlt73crdijx0cizwa1h28ryhvat5",
+  "fields": {
+    "session_data": ".eJxVjDEOAiEQRe9CbQiMSBZLe89ABmZGVg0ky2618e6GZAttfvHfy9tVxG0tceu8xJnUVTl1-v0S5hfXAeiJ9dF0bnVd5qSHog_a9b0Rv2-H-xco2MvIIjiXnE_MDEQXDoGCWAARL2bic85ObMAcmD1ZAwQJSQxNYxKozxcSRzmB:1wOE2U:vHikdXYWLu32RtaZyWVYbFCTChhHqhHGUNlu3W7MQb8",
+    "expire_date": "2026-05-30T12:22:42.038Z"
+  }
+},
+{
+  "model": "main.userprofile",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "Даниил Гантимуров"
+    ],
+    "avatar": "avatars/daniil_iL79GYs.png"
+  }
+},
+{
+  "model": "main.userprofile",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "Дмитрий Денисович"
+    ],
+    "avatar": "avatars/business-man-by-skyscraper_1303-13655.avif"
+  }
+},
+{
+  "model": "main.userprofile",
+  "pk": 3,
+  "fields": {
+    "user": [
+      "admin"
+    ],
+    "avatar": ""
+  }
+},
+{
+  "model": "main.userprofile",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "egorik"
+    ],
+    "avatar": ""
+  }
+},
+{
+  "model": "main.news",
+  "pk": 2,
+  "fields": {
+    "title": "Наш сайт заработал!",
+    "slug": "-2",
+    "content": "Тут действительно что-то есть.",
+    "image": "news/920x378-1-102_I2jlV08.webp",
+    "created_at": "2026-05-14T21:37:39.942Z",
+    "is_published": true
+  }
+},
+{
+  "model": "movies.person",
+  "pk": 1,
+  "fields": {
+    "name": "Том Холланд",
+    "original_name": "Tom Holland",
+    "photo": "persons/Tom_Holland.jpg",
+    "birth_date": "1996-06-01",
+    "death_date": null,
+    "bio": "Актер, Продюсер, Режиссер",
+    "birthplace": "Великобритания",
+    "created_at": "2026-05-12T16:50:06.157Z"
+  }
+},
+{
+  "model": "movies.genre",
+  "pk": 1,
+  "fields": {
+    "name": "Приключения",
+    "slug": "priklyucheniya"
+  }
+},
+{
+  "model": "movies.genre",
+  "pk": 2,
+  "fields": {
+    "name": "Фантастика",
+    "slug": "fantastika"
+  }
+},
+{
+  "model": "movies.genre",
+  "pk": 3,
+  "fields": {
+    "name": "Фэнтези",
+    "slug": "fentezi"
+  }
+},
+{
+  "model": "movies.genre",
+  "pk": 4,
+  "fields": {
+    "name": "Боевик",
+    "slug": "boevik"
+  }
+},
+{
+  "model": "movies.genre",
+  "pk": 5,
+  "fields": {
+    "name": "Комедия",
+    "slug": "komediya"
+  }
+},
+{
+  "model": "movies.genre",
+  "pk": 6,
+  "fields": {
+    "name": "Ужасы",
+    "slug": "uzhasy"
+  }
+},
+{
+  "model": "movies.genre",
+  "pk": 7,
+  "fields": {
+    "name": "Триллер",
+    "slug": "triller"
+  }
+},
+{
+  "model": "movies.genre",
+  "pk": 8,
+  "fields": {
+    "name": "Мелодрама",
+    "slug": "melodrama"
+  }
+},
+{
+  "model": "movies.genre",
+  "pk": 9,
+  "fields": {
+    "name": "Детектив",
+    "slug": "detektiv"
+  }
+},
+{
+  "model": "movies.genre",
+  "pk": 10,
+  "fields": {
+    "name": "Военное",
+    "slug": "voennoe"
+  }
+},
+{
+  "model": "movies.genre",
+  "pk": 11,
+  "fields": {
+    "name": "Семейное",
+    "slug": "semejnoe"
+  }
+},
+{
+  "model": "movies.genre",
+  "pk": 12,
+  "fields": {
+    "name": "Историческое",
+    "slug": "istoricheskoe"
+  }
+},
+{
+  "model": "movies.genre",
+  "pk": 13,
+  "fields": {
+    "name": "Драма",
+    "slug": "drama"
+  }
+},
+{
+  "model": "movies.genre",
+  "pk": 14,
+  "fields": {
+    "name": "Документальное",
+    "slug": "dokumentalnoe"
+  }
+},
+{
+  "model": "movies.genre",
+  "pk": 15,
+  "fields": {
+    "name": "Криминал",
+    "slug": "kriminal"
+  }
+},
+{
+  "model": "movies.genre",
+  "pk": 16,
+  "fields": {
+    "name": "Биография",
+    "slug": "biografiya"
+  }
+},
+{
+  "model": "movies.genre",
+  "pk": 17,
+  "fields": {
+    "name": "Вестерн",
+    "slug": "vestern"
+  }
+},
+{
+  "model": "movies.genre",
+  "pk": 18,
+  "fields": {
+    "name": "Спортивный",
+    "slug": "sportivnyj"
+  }
+},
+{
+  "model": "movies.genre",
+  "pk": 19,
+  "fields": {
+    "name": "Музыкальный",
+    "slug": "muzykalnyj"
+  }
+},
+{
+  "model": "movies.genre",
+  "pk": 20,
+  "fields": {
+    "name": "Мюзикл",
+    "slug": "myuzikl"
+  }
+},
+{
+  "model": "movies.genre",
+  "pk": 21,
+  "fields": {
+    "name": "Игры",
+    "slug": "igry"
+  }
+},
+{
+  "model": "movies.title",
+  "pk": 1,
+  "fields": {
+    "title": "Человек-паук: Новый день",
+    "original_title": "Spider-Man: Brand New Day",
+    "year": 2026,
+    "type": "movie",
+    "description": "Одинокий и повзрослевший Питер Паркер полностью посвящает себя борьбе с преступностью в Нью-Йорке, поскольку 4 года назад после заклинания Доктора Стренджа мир и все близкие забыли его. Но с ростом угроз и нагрузки на Человека-паука его способности претерпевают странные изменения, способные поставить под угрозу его существование. Тем временем в городе случается новая цепочка преступлений, которая приводит к появлению одного из самых опасных противников в жизни Питера.",
+    "poster": "posters/1920x.webp",
+    "duration": null,
+    "country": "США",
+    "created_at": "2026-05-12T16:40:16.051Z",
+    "search_index": "человек-паук: новый день spider-man: brand new day",
+    "genres": [
+      4,
+      1,
+      2,
+      3
+    ]
+  }
+},
+{
+  "model": "movies.title",
+  "pk": 2,
+  "fields": {
+    "title": "Рыцарь Семи Королевств",
+    "original_title": "A Knight of the Seven Kingdoms",
+    "year": 2026,
+    "type": "series",
+    "description": "Вестерос за 100 лет до борьбы Дейенерис Таргариен за Железный Трон. Наивный и отважный рыцарь сир Дункан Высокий знакомится с мальчиком по имени Эгг, который скрывает тайну своего происхождения. Сделав мальчишку своим оруженосцем, Дункан вместе с ним отправляется в путешествие по континенту, периодически попадая в различные передряги.",
+    "poster": "posters/akotsk.webp",
+    "duration": null,
+    "country": "США",
+    "created_at": "2026-05-12T18:14:20.737Z",
+    "search_index": "рыцарь семи королевств a knight of the seven kingdoms",
+    "genres": []
+  }
+},
+{
+  "model": "movies.title",
+  "pk": 3,
+  "fields": {
+    "title": "Провожающая в последний путь Фрирен",
+    "original_title": "Sousou no Frieren",
+    "year": 2023,
+    "type": "anime",
+    "description": "После 10-летнего путешествия и победы над королём демонов отряд героев возвращается в родные края, чтобы расстаться навсегда. Эльфийка Фрирен с горечью наблюдает, как её спутники один за другим уходят из жизни, ведь эльфы живут дольше людей. Она решает отправиться в новое путешествие, чтобы найти ответы на мучающие её вопросы о смысле жизни.",
+    "poster": "posters/frieren.webp",
+    "duration": null,
+    "country": "Япония",
+    "created_at": "2026-05-12T18:16:21.764Z",
+    "search_index": "провожающая в последний путь фрирен sousou no frieren",
+    "genres": []
+  }
+},
+{
+  "model": "movies.title",
+  "pk": 4,
+  "fields": {
+    "title": "Пацаны",
+    "original_title": "The Boys",
+    "year": 2019,
+    "type": "series",
+    "description": "Супергерои являются настоящими звездами. Их все знают и обожают. Но за идеальным фасадом скрывается мрачный мир наркотиков и секса, а большинство героев в жизни не самые приятные люди. Противостоит им отряд, неофициально известный как «Пацаны».",
+    "poster": "posters/the_boys.webp",
+    "duration": null,
+    "country": "США",
+    "created_at": "2026-05-12T18:18:23.491Z",
+    "search_index": "пацаны the boys",
+    "genres": [
+      4,
+      2
+    ]
+  }
+},
+{
+  "model": "movies.title",
+  "pk": 6,
+  "fields": {
+    "title": "Сто лет тому вперёд",
+    "original_title": "Сто лет тому вперёд",
+    "year": 2024,
+    "type": "movie",
+    "description": "Они живут в разных мирах. Коля Герасимов — в Москве 2024 года, Алиса Селезнёва — на сто лет позже. Коля — обычный старшеклассник, ему нет дела до будущего. Алису не отпускает прошлое: она пытается найти маму, которая пропала, сражаясь с космическими пиратами. Встреча Алисы и Коли станет началом невероятных приключений.",
+    "poster": "posters/gftf_VxIFLvx.webp",
+    "duration": 142,
+    "country": "Россия",
+    "created_at": "2026-05-14T21:03:15.729Z",
+    "search_index": "сто лет тому вперёд сто лет тому вперёд",
+    "genres": [
+      1,
+      11,
+      2
+    ]
+  }
+},
+{
+  "model": "movies.title",
+  "pk": 7,
+  "fields": {
+    "title": "Джон Уик 4",
+    "original_title": "John Wick: Chapter 4",
+    "year": 2023,
+    "type": "movie",
+    "description": "Оставляя за собой горы трупов, Джон Уик продолжает скрываться от всевозможных наёмных убийц, и теперь охоту на него возглавляет молодой и честолюбивый член Правления по имени Маркиз. Два управляющих отелями «Континенталь» в Нью-Йорке и Осаке, решившие по старой дружбе помочь своенравному киллеру, уже жестоко за это поплатились, но внезапно Джон узнаёт способ выбраться из этой, казалось бы, безвыходной ситуации.",
+    "poster": "posters/jw4.webp",
+    "duration": 169,
+    "country": "США",
+    "created_at": "2026-05-14T21:44:00.546Z",
+    "search_index": "джон уик 4 john wick: chapter 4",
+    "genres": [
+      4,
+      15,
+      7
+    ]
+  }
+},
+{
+  "model": "movies.title",
+  "pk": 8,
+  "fields": {
+    "title": "Переводчик",
+    "original_title": "The Covenant",
+    "year": 2022,
+    "type": "movie",
+    "description": "Афганистан, март 2018 года. Во время спецоперации по поиску оружия талибов отряд сержанта армии США Джона Кинли попадает в засаду. В живых остаются только сам Джон, получивший ранение, и местный переводчик Ахмед, который сотрудничает с американцами. Очнувшись на родине, Кинли не помнит, как ему удалось выжить, но понимает, что именно Ахмед спас ему жизнь, протащив на себе через опасную территорию. Теперь чувство вины не даёт Джону покоя, и он решает вернуться за Ахмедом и его семьёй, которых в Афганистане усиленно ищут талибы.",
+    "poster": "posters/The_Covenant.webp",
+    "duration": 122,
+    "country": "США",
+    "created_at": "2026-05-14T21:47:36.130Z",
+    "search_index": "переводчик the covenant",
+    "genres": [
+      4,
+      10,
+      9,
+      13,
+      12,
+      7
+    ]
+  }
+},
+{
+  "model": "movies.role",
+  "pk": 3,
+  "fields": {
+    "name": "Актёр",
+    "slug": "aktyor"
+  }
+},
+{
+  "model": "movies.titleperson",
+  "pk": 2,
+  "fields": {
+    "title": 1,
+    "person": 1,
+    "role": 3,
+    "character_name": "Питер Паркер (Человек-паук)"
+  }
+},
+{
+  "model": "movies.review",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "admin"
+    ],
+    "title": 2,
+    "rating": 8,
+    "text": "найс",
+    "created_at": "2026-05-14T15:52:45.514Z",
+    "updated_at": "2026-05-14T15:52:45.514Z"
+  }
+},
+{
+  "model": "movies.review",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "Даниил Гантимуров"
+    ],
+    "title": 3,
+    "rating": 9,
+    "text": "Атмосферно",
+    "created_at": "2026-05-14T17:11:44.073Z",
+    "updated_at": "2026-05-14T17:11:44.073Z"
+  }
+},
+{
+  "model": "movies.review",
+  "pk": 5,
+  "fields": {
+    "user": [
+      "Даниил Гантимуров"
+    ],
+    "title": 4,
+    "rating": 7,
+    "text": "класс",
+    "created_at": "2026-05-14T17:12:06.603Z",
+    "updated_at": "2026-05-14T17:12:56.411Z"
+  }
+},
+{
+  "model": "movies.review",
+  "pk": 6,
+  "fields": {
+    "user": [
+      "Даниил Гантимуров"
+    ],
+    "title": 1,
+    "rating": 8,
+    "text": "",
+    "created_at": "2026-05-14T17:13:08.559Z",
+    "updated_at": "2026-05-14T17:13:08.559Z"
+  }
+},
+{
+  "model": "movies.review",
+  "pk": 7,
+  "fields": {
+    "user": [
+      "Дмитрий Денисович"
+    ],
+    "title": 6,
+    "rating": 3,
+    "text": "Так себе фильм",
+    "created_at": "2026-05-14T21:18:41.455Z",
+    "updated_at": "2026-05-14T21:18:41.456Z"
+  }
+},
+{
+  "model": "movies.review",
+  "pk": 8,
+  "fields": {
+    "user": [
+      "Дмитрий Денисович"
+    ],
+    "title": 2,
+    "rating": 6,
+    "text": "Мрачный сериал",
+    "created_at": "2026-05-14T21:19:25.396Z",
+    "updated_at": "2026-05-14T21:19:25.396Z"
+  }
+},
+{
+  "model": "movies.review",
+  "pk": 9,
+  "fields": {
+    "user": [
+      "Даниил Гантимуров"
+    ],
+    "title": 8,
+    "rating": 10,
+    "text": "",
+    "created_at": "2026-05-15T05:32:19.144Z",
+    "updated_at": "2026-05-15T05:32:32.874Z"
+  }
+},
+{
+  "model": "movies.review",
+  "pk": 10,
+  "fields": {
+    "user": [
+      "admin"
+    ],
+    "title": 3,
+    "rating": 10,
+    "text": "ну так",
+    "created_at": "2026-05-16T12:06:49.133Z",
+    "updated_at": "2026-05-16T12:07:02.151Z"
+  }
+},
+{
+  "model": "movies.review",
+  "pk": 11,
+  "fields": {
+    "user": [
+      "admin"
+    ],
+    "title": 6,
+    "rating": 1,
+    "text": "",
+    "created_at": "2026-05-16T12:09:55.017Z",
+    "updated_at": "2026-05-16T12:09:55.017Z"
+  }
+},
+{
+  "model": "movies.usertitlelist",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "admin"
+    ],
+    "title": 4,
+    "status": "watching",
+    "added_at": "2026-05-12T22:02:51.671Z",
+    "updated_at": "2026-05-12T22:04:42.008Z"
+  }
+},
+{
+  "model": "movies.usertitlelist",
+  "pk": 3,
+  "fields": {
+    "user": [
+      "admin"
+    ],
+    "title": 1,
+    "status": "planned",
+    "added_at": "2026-05-12T22:58:59.702Z",
+    "updated_at": "2026-05-12T22:58:59.703Z"
+  }
+},
+{
+  "model": "movies.usertitlelist",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "admin"
+    ],
+    "title": 3,
+    "status": "planned",
+    "added_at": "2026-05-12T22:59:13.952Z",
+    "updated_at": "2026-05-12T22:59:13.952Z"
+  }
+},
+{
+  "model": "movies.usertitlelist",
+  "pk": 6,
+  "fields": {
+    "user": [
+      "Даниил Гантимуров"
+    ],
+    "title": 1,
+    "status": "planned",
+    "added_at": "2026-05-13T00:22:00.930Z",
+    "updated_at": "2026-05-15T05:34:30.706Z"
+  }
+},
+{
+  "model": "movies.usertitlelist",
+  "pk": 7,
+  "fields": {
+    "user": [
+      "Даниил Гантимуров"
+    ],
+    "title": 2,
+    "status": "watched",
+    "added_at": "2026-05-13T00:22:49.521Z",
+    "updated_at": "2026-05-13T00:22:49.521Z"
+  }
+},
+{
+  "model": "movies.usertitlelist",
+  "pk": 8,
+  "fields": {
+    "user": [
+      "admin"
+    ],
+    "title": 2,
+    "status": "watched",
+    "added_at": "2026-05-14T13:44:53.308Z",
+    "updated_at": "2026-05-14T13:44:54.875Z"
+  }
+},
+{
+  "model": "movies.usertitlelist",
+  "pk": 9,
+  "fields": {
+    "user": [
+      "Даниил Гантимуров"
+    ],
+    "title": 4,
+    "status": "watched",
+    "added_at": "2026-05-14T17:06:28.097Z",
+    "updated_at": "2026-05-14T17:06:28.097Z"
+  }
+},
+{
+  "model": "movies.usertitlelist",
+  "pk": 10,
+  "fields": {
+    "user": [
+      "Даниил Гантимуров"
+    ],
+    "title": 3,
+    "status": "watched",
+    "added_at": "2026-05-14T17:06:31.792Z",
+    "updated_at": "2026-05-14T17:06:31.792Z"
+  }
+},
+{
+  "model": "movies.usertitlelist",
+  "pk": 11,
+  "fields": {
+    "user": [
+      "Дмитрий Денисович"
+    ],
+    "title": 6,
+    "status": "watched",
+    "added_at": "2026-05-14T21:18:44.368Z",
+    "updated_at": "2026-05-14T21:18:44.368Z"
+  }
+},
+{
+  "model": "movies.usertitlelist",
+  "pk": 12,
+  "fields": {
+    "user": [
+      "Дмитрий Денисович"
+    ],
+    "title": 2,
+    "status": "watching",
+    "added_at": "2026-05-14T21:19:43.703Z",
+    "updated_at": "2026-05-14T21:19:43.703Z"
+  }
+},
+{
+  "model": "movies.usertitlelist",
+  "pk": 13,
+  "fields": {
+    "user": [
+      "Дмитрий Денисович"
+    ],
+    "title": 3,
+    "status": "planned",
+    "added_at": "2026-05-14T21:19:51.481Z",
+    "updated_at": "2026-05-14T21:19:51.481Z"
+  }
+}
+]

@@ -1,0 +1,328 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #cf002d;
+            --primary-hover: #ff3355;
+            --bg-dark: #151515;
+            --bg-card: #1a1a1a;
+            --bg-input: #2a2a2a;
+            --border: rgba(207, 0, 45, 0.2);
+            --text: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.5);
+        }
+
+        * {
+            font-family: 'Inter', sans-serif !important;
+        }
+
+        body {
+            background: linear-gradient(135deg, #2F2F2F, #151515) !important;
+            min-height: 100vh;
+            color: var(--text);
+        }
+
+        /* Шапка */
+        #header {
+            background: var(--bg-card) !important;
+            border-bottom: 2px solid var(--primary) !important;
+            box-shadow: 0 4px 20px rgba(207, 0, 45, 0.2);
+            padding: 15px 20px !important;
+        }
+
+        #branding h1 {
+            font-weight: 900 !important;
+            font-size: 20px !important;
+            letter-spacing: -0.5px;
+        }
+
+        #branding h1 a {
+            color: var(--primary) !important;
+        }
+
+        #user-tools {
+            font-size: 14px !important;
+        }
+
+        #user-tools a {
+            color: var(--text) !important;
+            transition: color 0.2s;
+            padding: 6px 12px;
+            border-radius: 6px;
+        }
+
+        #user-tools a:hover {
+            color: var(--primary) !important;
+            background: rgba(207, 0, 45, 0.1) !important;
+        }
+
+        /* Навигация */
+        #nav-sidebar {
+            background: var(--bg-card) !important;
+            border-right: 2px solid var(--border) !important;
+        }
+
+        #nav-sidebar .current-model {
+            background: var(--primary) !important;
+            border-radius: 6px !important;
+        }
+
+        #nav-sidebar a {
+            transition: all 0.2s;
+            border-radius: 6px !important;
+            margin: 2px 0;
+        }
+
+        #nav-sidebar a:hover {
+            background: rgba(207, 0, 45, 0.1) !important;
+        }
+
+        /* Контент */
+        #content {
+            padding: 30px !important;
+        }
+
+        #content-main {
+            background: var(--bg-card) !important;
+            border-radius: 12px !important;
+            padding: 25px !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Заголовки модулей */
+        .module h2, .module caption {
+            background: var(--primary) !important;
+            color: white !important;
+            font-weight: 700 !important;
+            padding: 12px 15px !important;
+            border-radius: 8px 8px 0 0 !important;
+            font-size: 14px !important;
+        }
+
+        .module {
+            border-radius: 8px !important;
+            overflow: hidden;
+            border: 1px solid var(--border) !important;
+            margin-bottom: 25px !important;
+        }
+
+        /* Таблицы */
+        table {
+            border-collapse: separate !important;
+            border-spacing: 0 !important;
+        }
+
+        thead th {
+            background: var(--bg-dark) !important;
+            color: var(--text) !important;
+            padding: 12px 15px !important;
+            border-bottom: 2px solid var(--primary) !important;
+            font-weight: 600 !important;
+        }
+
+        tbody td {
+            padding: 12px 15px !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+            background: var(--bg-input) !important;
+            color: var(--text) !important;
+        }
+
+        tbody tr:hover td {
+            background: rgba(207, 0, 45, 0.1) !important;
+        }
+
+        /* Ссылки */
+        a:link, a:visited {
+            color: var(--primary) !important;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: var(--primary-hover) !important;
+        }
+
+        /* Кнопки */
+        .button, input[type=submit], input[type=button], .submit-row input {
+            background: var(--primary) !important;
+            color: white !important;
+            border: none !important;
+            padding: 10px 20px !important;
+            border-radius: 6px !important;
+            font-weight: 600 !important;
+            cursor: pointer !important;
+            transition: all 0.3s !important;
+        }
+
+        .button:hover, input[type=submit]:hover, input[type=button]:hover, .submit-row input:hover {
+            background: var(--primary-hover) !important;
+            box-shadow: 0 4px 15px rgba(207, 0, 45, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .button.default, input[type=submit].default {
+            background: var(--primary) !important;
+        }
+
+        /* Формы */
+        input[type=text], input[type=password], input[type=email],
+        input[type=number], textarea, select {
+            background: var(--bg-input) !important;
+            border: 1px solid #444 !important;
+            color: var(--text) !important;
+            padding: 10px 15px !important;
+            border-radius: 6px !important;
+            font-size: 14px !important;
+            transition: all 0.3s;
+        }
+
+        input[type=text]:focus, textarea:focus, select:focus {
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 0 3px rgba(207, 0, 45, 0.2) !important;
+            outline: none !important;
+        }
+
+        .form-row {
+            padding: 15px !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+        }
+
+        /* Сайдбар фильтров */
+        #changelist-filter {
+            background: var(--bg-card) !important;
+            border-radius: 8px !important;
+            padding: 15px !important;
+            border: 1px solid var(--border) !important;
+        }
+
+        #changelist-filter h2 {
+            background: var(--bg-dark) !important;
+            color: var(--primary) !important;
+            padding: 10px !important;
+            border-radius: 6px !important;
+            font-weight: 700 !important;
+        }
+
+        #changelist-filter a {
+            color: var(--text-muted) !important;
+            transition: color 0.2s;
+        }
+
+        #changelist-filter a:hover, #changelist-filter .selected a {
+            color: var(--primary) !important;
+        }
+
+        /* Хлебные крошки */
+        #breadcrumbs {
+            background: var(--bg-card) !important;
+            padding: 10px 15px !important;
+            border-radius: 8px !important;
+            margin-bottom: 20px !important;
+            border: 1px solid var(--border) !important;
+        }
+
+        #breadcrumbs a {
+            color: var(--text-muted) !important;
+        }
+
+        #breadcrumbs a:hover {
+            color: var(--primary) !important;
+        }
+
+        /* Сообщения */
+        .messagelist {
+            padding: 0 !important;
+        }
+
+        .messagelist li {
+            border-radius: 8px !important;
+            padding: 15px 20px !important;
+            margin-bottom: 15px !important;
+        }
+
+        .success {
+            background: rgba(0, 255, 100, 0.1) !important;
+            border: 1px solid rgba(0, 255, 100, 0.3) !important;
+            color: #00ff64 !important;
+        }
+
+        .warning {
+            background: rgba(255, 170, 0, 0.1) !important;
+            border: 1px solid rgba(255, 170, 0, 0.3) !important;
+        }
+
+        .error {
+            background: rgba(207, 0, 45, 0.1) !important;
+            border: 1px solid rgba(207, 0, 45, 0.3) !important;
+        }
+
+        /* Пагинация */
+        .paginator {
+            background: var(--bg-card) !important;
+            border-radius: 8px !important;
+            padding: 10px !important;
+        }
+
+        .paginator a {
+            background: var(--bg-input) !important;
+            border-radius: 6px !important;
+            padding: 6px 12px !important;
+        }
+
+        .paginator .this-page {
+            background: var(--primary) !important;
+            border-radius: 6px !important;
+            padding: 6px 12px !important;
+        }
+
+        /* Dashboard */
+        .dashboard .module table th {
+            background: var(--bg-dark) !important;
+        }
+
+        .dashboard .module table td {
+            background: var(--bg-input) !important;
+        }
+
+        /* Скроллбар */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-hover);
+        }
+    </style>
+{% endblock %}
+
+{% block branding %}
+    <h1 id="site-name">
+        <a href="{% url 'admin:index' %}" style="color: #cf002d; text-decoration: none;">
+            🎬 MovieGu
+            <span style="font-weight: 400; color: rgba(255,255,255,0.5); font-size: 14px; margin-left: 8px;">Admin Panel</span>
+        </a>
+    </h1>
+{% endblock %}
+
+{% block nav-global %}
+    <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(207,0,45,0.3);">
+        <a href="{% url 'main:home' %}"
+           style="color: var(--text); text-decoration: none; font-size: 13px; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 6px; transition: all 0.2s;"
+           onmouseover="this.style.background='rgba(207,0,45,0.1)'; this.style.color='#cf002d';"
+           onmouseout="this.style.background='transparent'; this.style.color='white';">
+            ← На главную сайта
+        </a>
+    </div>
+{% endblock %}

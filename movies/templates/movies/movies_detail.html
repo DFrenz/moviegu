@@ -1,0 +1,236 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}{{ movie.title }} ({{ movie.year }}) - MovieGu{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-lg-4 mb-4">
+            {% if movie.poster %}
+                <img src="{{ movie.poster.url }}" class="img-fluid rounded shadow mb-4" alt="{{ movie.title }}" style="width: 100%; max-height: 500px; object-fit: cover;">
+            {% else %}
+                <div class="rounded d-flex align-items-center justify-content-center mb-4" style="height: 400px; background-color: #cf002d;">
+                    <i class="fas fa-film fs-1 text-white opacity-50"></i>
+                </div>
+            {% endif %}
+
+            {% if user.is_authenticated %}
+                <div class="card mb-4" style="background-color: rgba(0, 0, 0, 0.5); border: 1px solid rgba(207, 0, 45, 0.3);">
+                    <div class="card-body">
+                        <h5 class="card-title" style="color: #cf002d;">Добавить в список</h5>
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for status_code, status_name in status_choices %}
+                                <form method="POST" action="{% url 'movies:set_status' movie.id status_code %}" style="display: inline;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm {% if user_status and user_status.status == status_code %}text-white{% else %}text-white-50{% endif %}"
+                                            style="{% if user_status and user_status.status == status_code %}background-color: #cf002d; border-color: #cf002d;{% else %}background-color: transparent; border-color: rgba(207, 0, 45, 0.5);{% endif %}">
+                                        {{ status_name }}
+                                    </button>
+                                </form>
+                            {% endfor %}
+                            {% if user_status %}
+                                <form method="POST" action="{% url 'movies:set_status' movie.id 'remove' %}" style="display: inline;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm text-white-50" style="background-color: transparent; border-color: rgba(255, 255, 255, 0.3);">✕ Удалить</button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="p-3 rounded text-center" style="background-color: rgba(0, 0, 0, 0.3);">
+                    <p class="mb-0" style="color: rgba(255, 255, 255, 0.6);">
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal" style="color: #cf002d;">Войдите</a>, чтобы добавлять фильмы в списки
+                    </p>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <h1 class="mb-1">{{ movie.title }}</h1>
+                    {% if movie.original_title and movie.original_title != movie.title %}
+                        <h4 style="color: #cf002d; opacity: 0.8;">{{ movie.original_title }}</h4>
+                    {% endif %}
+                    {% if movie.year %}
+                        <span style="color: #cf002d;">{{ movie.year }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="text-end" style="min-width: 120px;">
+                    {% if avg_rating %}
+                        <div class="rating-glow">
+                            <div class="rating-number" id="rating-number" data-rating="{{ avg_rating|stringformat:'.1f' }}">{{ avg_rating|stringformat:'.1f' }}</div>
+                            <small class="rating-count">{{ reviews_count }} оценок</small>
+                        </div>
+                    {% else %}
+                        <div class="rating-glow no-rating">
+                            <div class="rating-number muted">—</div>
+                            <small class="rating-count">Нет оценок</small>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <span class="badge me-2" style="background-color: #cf002d;">{{ movie.get_type_display }}</span>
+                {% if movie.country %}
+                    <span class="badge me-2" style="background-color: rgba(207, 0, 45, 0.5);">{{ movie.country }}</span>
+                {% endif %}
+                {% if movie.duration %}
+                    <span class="badge me-2" style="background-color: rgba(255, 255, 255, 0.1);">{{ movie.duration }} мин</span>
+                {% endif %}
+            </div>
+
+            {% if movie.genres.all %}
+                <div class="mb-3">
+                    {% for genre in movie.genres.all %}
+                        <a href="{% url 'movies:movie_list' %}?genre={{ genre.id }}" class="badge me-1 mb-1 text-decoration-none" style="background-color: rgba(207, 0, 45, 0.3); color: white; transition: all 0.2s;"
+                           onmouseover="this.style.backgroundColor='#cf002d';" onmouseout="this.style.backgroundColor='rgba(207, 0, 45, 0.3)';">
+                            {{ genre.name }}
+                        </a>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% if movie.description %}
+                <div class="mb-4 p-3 rounded" style="background-color: rgba(0, 0, 0, 0.3); border-left: 3px solid #cf002d;">
+                    <p style="color: rgba(255, 255, 255, 0.8); margin: 0;">{{ movie.description }}</p>
+                </div>
+            {% endif %}
+
+            {% if crew %}
+                <div class="mb-4">
+                    <h5 style="color: #cf002d; border-left: 3px solid #cf002d; padding-left: 10px; margin-bottom: 15px;">Съёмочная группа</h5>
+                    {% for role_name, members in crew.items %}
+                        <div class="mb-3">
+                            <strong style="color: rgba(207, 0, 45, 0.8);">{{ role_name }}:</strong>
+                            <div class="mt-1">
+                                {% for member in members %}
+                                    <a href="{% url 'movies:person_detail' member.person.id %}" class="text-decoration-none">
+                                        <span class="badge me-1 mb-1" style="background-color: rgba(207, 0, 45, 0.2); color: white; border: 1px solid rgba(207, 0, 45, 0.3);">
+                                            {{ member.person.name }}
+                                            {% if member.character_name %}
+                                                <small style="color: rgba(255, 255, 255, 0.5);">({{ member.character_name }})</small>
+                                            {% endif %}
+                                        </span>
+                                    </a>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if user.is_authenticated %}
+        <div class="row mt-3 mb-4">
+            <div class="col-12">
+                <div class="p-4 rounded" style="background-color: rgba(0, 0, 0, 0.3); border: 1px solid rgba(207, 0, 45, 0.2);">
+                    <h5 style="color: #cf002d; margin-bottom: 20px;">
+                        {% if user_review %}<i class="fas fa-edit me-2"></i>Изменить оценку{% else %}<i class="fas fa-star me-2"></i>Оставить оценку{% endif %}
+                    </h5>
+                    <form method="POST" action="{% url 'movies:add_review' movie.id %}">
+                        {% csrf_token %}
+                        <div class="row align-items-center">
+                            <div class="col-md-4 mb-3 mb-md-0">
+                                <div class="d-flex align-items-center gap-3">
+                                    <input type="range" name="rating" id="rating-slider" min="1" max="10" step="1" value="{{ user_review.rating|default:'1' }}"
+                                           oninput="document.getElementById('rating-display').innerHTML = '★ ' + this.value + '/10';" style="width: 120px; accent-color: #cf002d;">
+                                    <span id="rating-display" style="color: #cf002d; font-weight: bold; font-size: 22px; min-width: 55px;">★ {{ user_review.rating|default:'1' }}/10</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3 mb-md-0">
+                                <textarea name="text" class="form-control" rows="2" placeholder="Напишите пару слов о фильме..."
+                                          style="background-color: #2a2a2a; border-color: #333; color: white; resize: none;">{{ user_review.text|default:'' }}</textarea>
+                            </div>
+                            <div class="col-md-2">
+                                <button type="submit" class="btn w-100" style="background-color: #cf002d; color: white;"><i class="fas fa-paper-plane me-1"></i>Отправить</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    <div class="mt-4">
+        <h3 style="color: #cf002d; border-left: 5px solid #cf002d; padding-left: 16px; margin-bottom: 25px;">
+            Отзывы {% if reviews_count > 0 %}<small style="color: rgba(255, 255, 255, 0.5);">({{ reviews_count }})</small>{% endif %}
+        </h3>
+        {% if reviews %}
+            {% for review in reviews %}
+                <div class="mb-3 p-3 rounded" style="background-color: rgba(0, 0, 0, 0.3); border: 1px solid rgba(207, 0, 45, 0.2);">
+                    <div class="d-flex align-items-start gap-3">
+                        <a href="{% url 'main:user_profile' review.user.username %}" class="flex-shrink-0">
+                            {% if review.user.profile.avatar %}
+                                <img src="{{ review.user.profile.avatar.url }}" class="rounded-circle" style="width: 45px; height: 45px; object-fit: cover; border: 2px solid #cf002d; transition: opacity 0.2s;"
+                                     onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                            {% else %}
+                                <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background-color: #cf002d; font-size: 18px; color: white; transition: opacity 0.2s;"
+                                     onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                                    {{ review.user.username|first|upper }}
+                                </div>
+                            {% endif %}
+                        </a>
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <div>
+                                    <a href="{% url 'main:user_profile' review.user.username %}" style="color: white; text-decoration: none; transition: color 0.2s;"
+                                       onmouseover="this.style.color='#cf002d'" onmouseout="this.style.color='white'">
+                                        <strong>{{ review.user.username }}</strong>
+                                    </a>
+                                    <span style="color: #cf002d; margin-left: 10px;">★ {{ review.rating }}/10</span>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <small style="color: rgba(255, 255, 255, 0.4);">{{ review.created_at|date:"d.m.Y в H:i" }}</small>
+                                    {% if user == review.user or user.is_staff %}
+                                        <form method="POST" action="{% url 'movies:delete_review' review.id %}" onsubmit="return confirm('Удалить отзыв?');">
+                                            {% csrf_token %}
+                                            <button type="submit" style="background: none; border: none; color: rgba(255, 255, 255, 0.3); cursor: pointer; padding: 0; font-size: 16px;" title="Удалить отзыв">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </form>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% if review.text %}
+                                <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 0;">{{ review.text }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="p-4 text-center rounded" style="background-color: rgba(0, 0, 0, 0.3); color: rgba(255, 255, 255, 0.5);">
+                <i class="fas fa-comments fs-3 mb-2" style="color: rgba(207, 0, 45, 0.3);"></i>
+                <p>Пока нет отзывов. Будьте первым!</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function() {
+    var ratingEl = document.getElementById('rating-number');
+    if (!ratingEl || ratingEl.classList.contains('muted')) return;
+    var rating = parseFloat(ratingEl.getAttribute('data-rating')) || 0;
+    var color, shadow;
+    if (rating >= 9) { color = '#ff1a1a'; shadow = '0 0 20px rgba(255,26,26,0.95), 0 0 40px rgba(255,26,26,0.8), 0 0 80px rgba(255,26,26,0.5), 0 0 120px rgba(255,26,26,0.3)'; }
+    else if (rating >= 8) { color = '#ff3333'; shadow = '0 0 15px rgba(255,51,51,0.8), 0 0 30px rgba(255,51,51,0.6), 0 0 60px rgba(255,51,51,0.4)'; }
+    else if (rating >= 7) { color = '#e64545'; shadow = '0 0 12px rgba(230,69,69,0.7), 0 0 25px rgba(230,69,69,0.5), 0 0 45px rgba(230,69,69,0.3)'; }
+    else if (rating >= 6) { color = '#cc3333'; shadow = '0 0 10px rgba(204,51,51,0.6), 0 0 20px rgba(204,51,51,0.4)'; }
+    else if (rating >= 5) { color = '#b32424'; shadow = '0 0 8px rgba(179,36,36,0.5), 0 0 15px rgba(179,36,36,0.3)'; }
+    else if (rating >= 4) { color = '#991a1a'; shadow = '0 0 6px rgba(153,26,26,0.4), 0 0 12px rgba(153,26,26,0.2)'; }
+    else if (rating >= 3) { color = '#801515'; shadow = '0 0 4px rgba(128,21,21,0.3)'; }
+    else if (rating >= 2) { color = '#661010'; shadow = '0 0 3px rgba(102,16,16,0.2)'; }
+    else { color = '#4d0a0a'; shadow = '0 0 2px rgba(77,10,10,0.1)'; }
+    ratingEl.style.color = color;
+    ratingEl.style.textShadow = shadow;
+})();
+</script>
+{% endblock %}
